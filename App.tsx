@@ -24,6 +24,8 @@ export default function App() {
   const addTask = (description: string) => {
     const task: Task = { id: String(nextId.current++), description, completed: false };
     setTasks((current) => [task, ...current]);
+    // New tasks go on top, so a deleted task's saved position moves down by one.
+    setLastDeleted((deleted) => deleted && { ...deleted, index: deleted.index + 1 });
   };
 
   const toggleTask = (id: string) => {

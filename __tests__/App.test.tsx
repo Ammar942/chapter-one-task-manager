@@ -77,6 +77,18 @@ test('undo puts a deleted task back in its place', async () => {
   expect(taskNames()).toEqual(['Third', 'Second', 'First']);
 });
 
+test('undo keeps the original order when a task was added after the deletion', async () => {
+  await addTask('First');
+  await addTask('Second');
+  await addTask('Third');
+
+  await fireEvent.press(screen.getByRole('button', { name: 'Delete Second' }));
+  await addTask('Fourth');
+  await fireEvent.press(screen.getByRole('button', { name: 'Undo delete' }));
+
+  expect(taskNames()).toEqual(['Fourth', 'Third', 'Second', 'First']);
+});
+
 test('hides the undo bar after a few seconds', async () => {
   await addTask('First');
   await fireEvent.press(screen.getByRole('button', { name: 'Delete First' }));
